@@ -4,6 +4,9 @@
 *{
     outline: none;
 }
+html{
+    scroll-behavior: smooth;
+}
 
 @keyframes fadeIn {
     from {
@@ -19,10 +22,27 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4); }
     50%       { box-shadow: 0 0 0 10px rgba(96, 165, 250, 0); }
 }
+.glow {
+    animation: glowPulse 1.5s ease-in-out infinite;
+}
 @keyframes blurIn {
     from { opacity: 0; filter: blur(8px); transform: scale(1.2); }
 }
+@keyframes slideLeft {
+    0%   { transform: scaleX(0); transform-origin: right; opacity: 0; }
+    50%  { transform: scaleX(1); transform-origin: right; opacity: 1; }
+    100% { transform: scaleX(0); transform-origin: right; opacity: 0; }
+}
 
+@keyframes slideRight {
+    0%   { transform: scaleX(0); transform-origin: left; opacity: 0; }
+    50%  { transform: scaleX(1); transform-origin: left; opacity: 1; }
+    100% { transform: scaleX(0); transform-origin: left; opacity: 0; }
+}
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
 @layer components {
     .headline2{
         @apply font-bold text-[40px] text-center leading-12.5;
@@ -43,12 +63,19 @@
         @apply font-bold text-[16px] text-center leading-[20px];
     }
     .btn{
-        @apply w-[122px] h-[42px] bg-blue-950 rounded-[10px] text-white hover:scale-105 active:scale-95
+        @apply w-[122px] h-[42px]  rounded-[10px] text-white hover:scale-105 active:scale-95
         transition-all duration-300 ease-in-out;
     }
 }
 
+@font-face {
+    font-family: 'T2Font';
+    src: url("./fonts/HalvarBreitt2-XBd.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
 body{
-    background-color: #EDEDED;
-    font-family: 'Arial', sans-serif;
+    background-color: black;
+    font-family: 'T2Font', sans-serif;
 }
